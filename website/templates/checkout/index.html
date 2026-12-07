@@ -1,0 +1,101 @@
+{% extends "includes/base.html" %}
+{% block content %}
+<style>
+  .payment_buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .payment_buttons .stripe_payment{
+    margin-right: 10px;
+  }
+  .payment_buttons .paypal_payment{
+    margin-left: 10px;
+  }
+</style>
+<!-- ======= Breadcrumbs ======= -->
+<section class="breadcrumbs" style="margin-top: 100.2px;">
+    <div class="container">
+
+      <div class="d-flex justify-content-between align-items-center">
+        <h2>Checkout</h2>
+        <ol>
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li>Checkout </li>
+        </ol>
+      </div>
+
+    </div>
+  </section><!-- End Breadcrumbs -->
+
+  <section class="content">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-9 align-items-center mx-auto">
+            <div class="row g-5">
+                <div class="col-md-9 col-lg-12">
+                    <h4 class="d-flex justify-content-between align-items-center mb-3">
+                      <span style="color: #fa1514;">Your Order</span>
+                    </h4>
+                    <ul class="list-group mb-3">
+                      <li class="list-group-item d-flex justify-content-between lh-sm">
+                        <div>
+                          <h6 class="my-0">{{ pricing.channel.name }} - {{ pricing.name }}</h6>
+                          <small class="text-body-secondary">Duration : {{ pricing.per }}</small>
+                        </div>
+                        {% if pricing.discount > 0 %}
+                        <span class="text-body-secondary"><strike>${{ pricing.price }}</strike> ${{ pricing.price_percentage }}</span>
+                        {% else %}
+                        <span class="text-body-secondary">${{ pricing.price_percentage }}</span>
+                        {% endif %}
+                      </li>
+                      {% if discount_code_text != "" %}
+                      <li class="list-group-item d-flex justify-content-between bg-body-tertiary">
+                        <div class="text-success">
+                          <h6 class="my-0">Promo code</h6>
+                          <small>{{discount_code_text}}</small>
+                        </div>
+                        <span class="text-success">−${{ discount_amount }} (%{{discount_percentage}})</span>
+                      </li>
+                      {% endif %}
+                      <li class="list-group-item d-flex justify-content-between">
+                        <span>Total (USD)</span>
+                        <strong>${{order_total}}</strong>
+                      </li>
+                    </ul>
+            
+                    <form method="post" class="card p-2">
+                      {% csrf_token %}
+                      <div class="input-group">
+                        {{ discount_code_form.code }}
+                        <button type="submit" class="btn btn-secondary">Redeem</button>
+                      </div>
+                    </form>
+                    </div>
+                    </div>
+          
+                    <hr class="my-4">
+                    {% if discount_code_text != "" %}
+                    <div>
+                      <a href="{% url 'charge_stripe' pricing.id discount_id %}" class="w-100 btn btn-lg" style="background-color: #403b66 !important; color: white; border: 0px; margin: 5px 0px; font-weight: 700;">Pay with Stripe(Card)<a>
+                      <a href="{% url 'charge_nowpayments' pricing.id discount_id %}" class="w-100 btn btn-lg" style="background-color: #1652f0; color: white; border: 0px; margin: 5px 0px; font-weight: 700;">Pay with NowPayments(Crypto)</a>  
+                      <a href="{% url 'westernunion_transfer' pricing.id discount_id %}" class="w-100 btn btn-lg" style="background-color: #f3e108; color: black; border: 0px; margin: 5px 0px; font-weight: 700;">Pay with Western Union(Transfer)</a>  
+                      <a href="{% url 'skrill_transfer' pricing.id discount_id %}" class="w-100 btn btn-lg" style="background-color: #661a68; color: white; border: 0px; margin: 5px 0px; font-weight: 700;">Pay with Skrill(Transfer)</a>  
+                    </div>
+                    {% else %}
+                    <div>
+                      <a href="{% url 'charge_stripe' pricing.id 0 %}" class="w-100 btn btn-lg" style="background-color: #403b66 !important; color: white; border: 0px; margin: 5px 0px; font-weight: 700;">Pay with Stripe(Card)<a>
+                      <a href="{% url 'charge_nowpayments' pricing.id 0 %}" class="w-100 btn btn-lg" style="background-color: #1652f0; color: white; border: 0px; margin: 5px 0px; font-weight: 700;">Pay with NowPayments(Crypto)</a>  
+                      <a href="{% url 'westernunion_transfer' pricing.id 0 %}" class="w-100 btn btn-lg" style="background-color: #f3e108; color: black; border: 0px; margin: 5px 0px; font-weight: 700;">Pay with Western Union(Transfer)</a>  
+                      <a href="{% url 'skrill_transfer' pricing.id 0 %}" class="w-100 btn btn-lg" style="background-color: #661a68; color: white; border: 0px; margin: 5px 0px; font-weight: 700;">Pay with Skrill(Transfer)</a>  
+                    </div>
+                    {% endif %}
+                  </form>
+                </div>
+              </div>
+        </div>
+      </div>
+      <!-- /.row -->
+    </div><!-- /.container-fluid -->
+  </section>
+{% endblock content %}

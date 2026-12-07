@@ -1,0 +1,80 @@
+{% extends "includes/base.html" %}
+{% block content %}
+<!-- ======= Breadcrumbs ======= -->
+<section class="breadcrumbs" style="margin-top: 100.2px;">
+    <div class="container">
+
+      <div class="d-flex justify-content-between align-items-center">
+        <h1>Account</h1><br>
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li>Account</li>
+        </ol>
+      </div>
+
+    </div>
+</section><!-- End Breadcrumbs -->
+
+<section class="profile-page">
+<div class="container">
+    <div class="row gutters">
+    <div class="col-xl-3 col-lg-3 col-md-12 col-sm-12 col-12">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="account-settings">
+          <div class="user-profile">
+            <div class="user-avatar">
+              <img src="{{ user.profile_picture.url }}" alt="Maxwell Admin" width="200px">
+            </div>
+            <h5 class="user-name">{{ user.username }}</h5>
+            <h6 class="user-email">{{ user.email }}</h6>
+            <h6 class="user-email">Remaining Subscriptions<br><br><ion-icon name="arrow-down-outline" style="color: black; font-size: 20px;"></ion-icon><br><br>
+              {% for subs in sub %}
+                {{ subs.channel.name }}: 
+                <span style="font-weight: 600; color: green; font-size: 15px;">
+                    <br> {{ subs.expiring_on | timeuntil }} Left
+                </span><br>
+              {% endfor %}
+            </h6>
+          </div>
+          <hr>
+          <div class="menu">
+            <ul>
+                <li>
+                    <ion-icon name="home-outline"></ion-icon>  
+                    <a href="{% url 'my_account' %}">Dashboard</a>
+                </li>
+                <li>
+                  <ion-icon name="calendar-number-outline"></ion-icon>
+                    <a href="{% url 'my_subscription' %}">Subscription</a>
+                </li>
+                <li>
+                  <ion-icon name="lock-closed-outline"></ion-icon>
+                  <a href="{% url 'my_orders' %}">Orders</a>
+                </li>
+                <li>
+                  <ion-icon name="person-circle-outline"></ion-icon>
+                  <a href="{% url 'profile' user %}">Account Details</a>
+                </li>
+                <li>
+                  <ion-icon name="log-out-outline"></ion-icon>
+                  <a href="{% url 'logout' %}">Logout</a>
+                </li>
+                {% if user.user_role == "admin" %}
+                <li>
+                  <ion-icon name="log-out-outline"></ion-icon>
+                  <a href="{% url 'dashboard' %}">Return To Admin Dashboard</a>
+                </li>
+                {% endif %}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+    {% block stuff %}
+
+    {% endblock %}
+</div>
+</section>
+{% endblock content %}

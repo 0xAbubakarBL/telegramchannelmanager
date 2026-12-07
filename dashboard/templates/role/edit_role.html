@@ -1,0 +1,135 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>Edit FAQ</h2>
+      </div>
+
+      <form id="myForm" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="name">Role Name</label>
+          {{ form.name }}
+      </div><br>
+      <hr><br>
+      <style>
+        .options {
+          width: 30%;
+          display: flex;
+          justify-content: space-between;
+          margin-right: 50px;
+        }
+        p{
+          color: var(--black1);
+          font-size: 10px;
+          text-align: center;
+        }
+      </style>
+      <h2 style="color: var(--black1);">Permissions</h2>
+          <div class="form-group">
+              <label for="name">Dashboard</label><br>
+                <div class="options">
+                  <p>{{ form.dashboard_total_users}} <br> <span>Total Users</span></p>
+                  <p>{{ form.dashboard_total_sales}} <br> <span>Total Sales</span></p>
+                  <p>{{ form.dashboard_total_pending}} <br> <span>Total Pending</span></p>
+                  <p>{{ form.dashboard_total_earning}} <br> <span>Total Earning</span></p>
+                </div>
+          </div>
+
+          <div class="form-group">
+              <label for="name">Results:</label><br>
+                <div class="options">
+                  <p>{{ form.results_view}} <br> <span>view results</span></p>
+                  <p>{{ form.results_add}} <br> <span>add results</span></p>
+                  <p>{{ form.results_edit}} <br> <span>edit results</span></p>
+                  <p>{{ form.results_delete}} <br> <span>delete results</span></p>
+                </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Testimonials:</label><br>
+              <div class="options">
+                <p>{{ form.testimonial_view}} <br> <span>view testimonials</span></p>
+                <p>{{ form.testimonial_add}} <br> <span>add testimonials</span></p>
+                <p>{{ form.testimonial_edit}} <br> <span>edit testimonials</span></p>
+                <p>{{ form.testimonial_delete}} <br> <span>delete testimonials</span></p>
+              </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Coupons:</label><br>
+              <div class="options">
+                <p>{{ form.coupon_view}} <br> <span>view coupons</span></p>
+                <p>{{ form.coupon_add}} <br> <span>add coupons</span></p>
+                <p>{{ form.coupon_edit}} <br> <span>edit coupons</span></p>
+                <p>{{ form.coupon_delete}} <br> <span>delete coupons</span></p>
+              </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Channels:</label><br>
+              <div class="options">
+                <p>{{ role_form.channel_view}} <br> <span>view channels</span></p>
+                <p>{{ role_form.channel_add}} <br> <span>add channels</span></p>
+                <p>{{ role_form.channel_edit}} <br> <span>edit channels</span></p>
+                <p>{{ role_form.channel_delete}} <br> <span>delete channels</span></p>
+              </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="name">Pricings:</label><br>
+              <div class="options">
+                <p>{{ form.pricing_view}} <br> <span>view pricings</span></p>
+                <p>{{ form.pricing_add}} <br> <span>add pricings</span></p>
+                <p>{{ form.pricing_edit}} <br> <span>edit pricings</span></p>
+                <p>{{ form.pricing_delete}} <br> <span>delete pricings</span></p>
+              </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Orders:</label><br>
+              <div class="options">
+                <p>{{ form.order_view}} <br> <span>view orders</span></p>
+                <p>{{ form.order_add}} <br> <span>add orders</span></p>
+                <p>{{ form.order_edit}} <br> <span>edit orders</span></p>
+                <p>{{ form.order_delete}} <br> <span>delete orders</span></p>
+              </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Subscriptions:</label><br>
+              <div class="options">
+                <p>{{ form.subscription_view}} <br> <span>view subscriptions</span></p>
+                <p>{{ form.subscription_add}} <br> <span>add subscriptions</span></p>
+                <p>{{ form.subscription_edit}} <br> <span>edit subscriptions</span></p>
+                <p>{{ form.subscription_delete}} <br> <span>delete subscriptions</span></p>
+              </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Users:</label><br>
+              <div class="options">
+                <p>{{ form.user_view}} <br> <span>view users</span></p>
+                <p>{{ form.user_add}} <br> <span>add users</span></p>
+                <p>{{ form.user_edit}} <br> <span>edit users</span></p>
+                <p>{{ form.user_delete}} <br> <span>delete users</span></p>
+              </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Faqs:</label><br>
+              <div class="options">
+                <p>{{ form.faq_view}} <br> <span>view faqs</span></p>
+                <p>{{ form.faq_add}} <br> <span>add faqs</span></p>
+                <p>{{ form.faq_edit}} <br> <span>edit faqs</span></p>
+                <p>{{ form.faq_delete}} <br> <span>delete faqs</span></p>
+              </div>
+          </div>
+        <button type="submit">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+{% endblock content %}

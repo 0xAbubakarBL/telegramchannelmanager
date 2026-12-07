@@ -1,0 +1,53 @@
+{% extends "includes/base.html" %}
+{% block content %}
+    <style>
+      body {
+        text-align: center;
+        background: #EBF0F5;
+      }
+      .btn {
+        padding: 5px 25px;
+        background-color: #fa1514;
+        color: white;
+      }
+        h1 {
+          color: #f93109;
+          font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+          font-weight: 900;
+          font-size: 40px;
+          margin-bottom: 10px;
+        }
+        p {
+          color: #404F5E;
+          font-family: "Nunito Sans", "Helvetica Neue", sans-serif;
+          font-size:20px;
+          margin: 0;
+        }
+      i {
+        color: red;
+        font-size: 100px;
+        line-height: 200px;
+        margin-left:-15px;
+      }
+      .card {
+        background: white;
+        padding: 60px;
+        border-radius: 4px;
+        box-shadow: 0 2px 3px #C8D0D8;
+        display: inline-block;
+        margin: 0 auto;
+        margin-top: 180px;
+        margin-bottom: 100px;
+      }
+    </style>
+
+      <div class="card">
+        <div style="border-radius:200px; height:200px; width:200px; background: #9c9c9c2e; margin:0 auto;">
+            <i class="checkmark">X</i>
+        </div>
+        <h1>Failed</h1> 
+        <p>Payment Failed<br/>
+          <a href="/" class="btn"><b>Return to Home Page</b></a></p>
+      </div>
+    
+{% endblock content %}

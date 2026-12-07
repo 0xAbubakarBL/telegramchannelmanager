@@ -1,0 +1,30 @@
+<!-- ======= Frequently Asked Questions Section ======= -->
+<section id="faq" class="faq">
+<div class="container" data-aos="fade-up">
+
+    <div class="section-title">
+    <h2>Frequently Asked Questions</h2>
+    <p>Find answers to commonly asked questions about our services and trading process. We're here to provide clarity and guidance to ensure you have all the information you need to make informed decisions about your trading journey.</p>
+    </div>
+
+    <div class="faq-list">
+    <ul>
+        {% for faqs in faq %}
+        <li data-aos="fade-up" data-aos="fade-up" data-aos-delay="{{forloop.counter}}00">
+        <i class="bx bx-help-circle icon-help"></i> <a data-bs-toggle="collapse" class="collapse" data-bs-target="#faq-list-{{forloop.counter}}">{{ faqs.question }}<i class="bx bx-chevron-down icon-show"></i><i class="bx bx-chevron-up icon-close"></i></a>
+        <div id="faq-list-{{forloop.counter}}" class="collapse" data-bs-parent=".faq-list">
+            <p>
+            {{ faqs.answer|safe }}
+            </p>
+        </div>
+        </li>
+        {% endfor %}
+
+    </ul>
+    </div>
+
+</div>
+</section><!-- End Frequently Asked Questions Section -->
+
+
+

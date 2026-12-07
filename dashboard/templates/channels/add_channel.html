@@ -1,0 +1,53 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>Add channel</h2>
+      </div>
+      <form id="myForm" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="name">Channel Name</label>
+                {{ channel_form.name }}
+            </div>
+            <div class="form-group">
+                <label for="name">Channel Description</label>
+                {{ channel_form.description }}
+            </div>
+            <br>
+            <br>
+            <h3 style="color: var(--black1);">Telegram Channel Details</h3>
+            <div class="form-group">
+                <label for="name">Telegram Channel ID</label>
+                {{channel_form.telegram_channel_username }}
+            </div>
+            <div class="form-group">
+                <label for="name">Invite Link</label>
+                {{channel_form.telegram_channel_invite_link }}
+            </div>
+            <br>
+            <br>
+            <h3 style="color: var(--black1);">MetaTrader 5 Settings</h3>
+            <div class="form-group">
+                <label for="name">MT5 Login</label>
+                {{channel_form.mt5_login }}
+            </div>
+
+            <div class="form-group">
+            <label for="name">MT5 Password</label>
+                {{channel_form.mt5_password }}
+            </div>
+
+            <div class="form-group">
+            <label for="name">MT5 Server</label>
+                {{channel_form.mt5_server_name }}
+            </div>
+
+            <button type="submit">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+{% endblock content %}

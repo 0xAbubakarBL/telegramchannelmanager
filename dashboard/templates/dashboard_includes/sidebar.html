@@ -1,0 +1,114 @@
+{% load static %}
+<link href='https://fonts.googleapis.com/css?family=Sigmar One' rel='stylesheet'>
+<div class="navigation">
+    <ul>
+        <li class="" style="margin-top: 15px; margin-bottom: 20px;">
+            <a href="#">
+                <span class="icon">
+                    <img src="{% static 'assets/img/logo_bb.png' %}" width=40px" alt="">
+                </span>
+                <span class="title" style="font-size: 20px; line-height: 25px; letter-spacing: 0.35em; font-weight: 700; color: #fa1514;">FOREX.BB<br><span style="font-size: 16px; letter-spacing: 0.35em; line-height: 25px; font-weight: 400; color: var(--black1);"><hr>DASHBOARD</span></span>
+            </a>
+        </li>
+        
+        {% url 'dashboard' as url %}
+        <li {% if request.path == url %} class="active" {% endif %}>
+            <a href="{% url 'dashboard' %}">
+                <span class="icon">
+                    <ion-icon name="home-outline"></ion-icon>
+                </span>
+                <span class="title">Dashboard</span>
+            </a>
+        </li>
+
+        {% url 'result' as url %}
+        <li {% if request.path == url %} class="active" {% endif %}>
+            <a href="{% url 'result' %}">
+                <span class="icon">
+                    <ion-icon name="newspaper-outline"></ion-icon>
+                </span>
+                <span class="title">Results</span>
+            </a>
+        </li>
+
+        {% url 'testimonial' as url %}
+        <li {% if request.path == url %} class="active" {% endif %}>
+            <a href="{% url 'testimonial' %}">
+                <span class="icon">
+                    <ion-icon name="happy-outline"></ion-icon>
+                </span>
+                <span class="title">Testimonals</span>
+            </a>
+        </li>
+        
+        {% url 'coupon' as url %}
+        <li {% if request.path == url %} class="active" {% endif %}>
+            <a href="{% url 'coupon' %}">
+                <span class="icon">
+                    <ion-icon name="ticket-outline"></ion-icon>
+                </span>
+                <span class="title">Coupon</span>
+            </a>
+        </li>
+
+        {% url 'pricing' as url %}
+        <li {% if request.path == url %} class="active" {% endif %}>
+            <a href="{% url 'pricing' %}">
+                <span class="icon">
+                    <ion-icon name="pricetags-outline"></ion-icon>
+                </span>
+                <span class="title">Pricing</span>
+            </a>
+        </li>
+
+        {% url 'order' as url %}
+        <li {% if request.path == url %} class="active" {% endif %}>
+            <a href="{% url 'order' %}">
+                <span class="icon">
+                    <ion-icon name="cart-outline"></ion-icon>
+                </span>
+                <span class="title">Orders</span>
+            </a>
+        </li>
+
+        {% url 'subscription' as url %}
+        <li {% if request.path == url %} class="active" {% endif %}>
+            <a href="{% url 'subscription' %}">
+                <span class="icon">
+                    <ion-icon name="calendar-number-outline"></ion-icon>
+                </span>
+                <span class="title">Subscriptions</span>
+            </a>
+        </li>
+
+        {% url 'customer' as url %}
+        <li {% if request.path == url %} class="active" {% endif %}>
+            <a href="{% url 'customer' %}">
+                <span class="icon">
+                    <ion-icon name="people-outline"></ion-icon>
+                </span>
+                <span class="title">Users</span>
+            </a>
+        </li>
+        
+        {% url 'channel' as url %}
+        <li {% if request.path == url %} class="active" {% endif %}>
+            <a href="{% url 'channel' %}">
+                <span class="icon">
+                    <ion-icon name="copy-outline"></ion-icon>
+                </span>
+                <span class="title">Channels</span>
+            </a>
+        </li>
+
+        {% url 'faq' as url %}
+        <li {% if request.path == url %} class="active" {% endif %}>
+            <a href="{% url 'faq' %}">
+                <span class="icon">
+                    <ion-icon name="help-outline"></ion-icon>
+                </span>
+                <span class="title">FAQ</span>
+            </a>
+        </li>
+    </ul>
+</div>

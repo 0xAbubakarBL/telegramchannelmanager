@@ -1,0 +1,344 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<style>
+  /* Container for the boxes */
+        .container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        /* Individual boxes */
+        .box {
+            flex: 1;
+            border: 1px solid #ccc;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            color: var(--black1);
+        }
+
+        /* Dot for connection status */
+        .dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        /* Green dot for connected */
+        .green-dot {
+            background-color: green;
+        }
+
+        /* Red dot for not connected */
+        .red-dot {
+            background-color: red;
+        }
+        #generated_text_input {
+            display: none;
+        }
+        #generated_text_input {
+          margin-top: 20px;
+          width: 50%;
+          border: 0px;
+          padding: 10px;
+        }
+        .telegram_text {
+          margin-top: 50px;
+          width: 80%;
+          min-height: 400px;
+          margin: 0 auto;
+          margin-top: 40px;
+          border-radius: 5px;
+          box-shadow: var(--shadow);
+          background: #1c92d2;
+          background: linear-gradient(
+            to right,
+            #1c92d2,#f2fcfe
+          );
+        }
+        .telegram_text .text_box {
+          width: 40%;
+          box-shadow: var(--shadow);
+          background-color: white;
+          border-radius: 5px;
+          margin: auto;
+          margin-top: 40px;
+          margin-bottom: 40px;
+        }
+
+        .telegram_text .text_box .generated_telegram_text {
+          padding: 20px;
+        }
+
+        .telegram_text .text_box .time {
+          text-align: right;
+          padding: 5px;
+        }
+        .details .recentOrders table th {
+          text-align: center;
+          color: black;
+
+        }
+        .details .recentOrders table tr {
+          color: black;
+          border-bottom: none;
+          text-align: left;
+        }
+        .details .recentOrders table tr td{
+          padding: 10px;
+          padding-left: 25px;
+          color: black;
+          text-align: left;
+        }
+        .control {
+          background-color: var(--white);
+          opacity: 0.8;
+          padding: 5px;
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+        }
+        .control button {
+          font-size: 18px;
+          position: relative;
+          padding: 5px 10px;
+          background: var(--green);
+          text-decoration: none;
+          color: var(--white);
+          border-radius: 3px;
+          border: none;
+          box-shadow: var(--shadow);
+        }
+        .report_text {
+          font-size: 20px;
+          width: 100%;
+          text-align: center;
+          border: 0px;
+        }
+        .report_text_second {
+          font-size: 15px;
+          width: 100%;
+          border: 0px;
+          padding: 10px;
+          padding-left: 30px;
+          padding-right: 30px;
+        }
+        .alert {
+          position: relative;
+          top: 10;
+          left: 0;
+          width: auto;
+          height: auto;
+          padding: 10px;
+          margin: 10px;
+          line-height: 1.8;
+          border-radius: 5px;
+          cursor: hand;
+          cursor: pointer;
+          font-family: sans-serif;
+          font-weight: 400;
+        }
+
+        .alertCheckbox {
+          display: none;
+        }
+
+        :checked + .alert {
+          display: none;
+        }
+
+        .alertText {
+          display: table;
+          margin: 0 auto;
+          text-align: center;
+          font-size: 16px;
+        }
+
+        .alertClose {
+          float: right;
+          padding-top: 5px;
+          font-size: 10px;
+        }
+
+        .clear {
+          clear: both;
+        }
+
+        .info {
+          background-color: #EEE;
+          border: 1px solid #DDD;
+          color: #999;
+        }
+</style>
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+    <div class="cardHeader">
+      <h2>MT5 To Telegram</h2>
+      <a href="" class="btn">REFRESH</a>
+    </div>
+
+    <div class="container">
+      <div class="box">
+          <div class="dot {% if telegram_connection_result == True %}green{% else %}red{% endif %}-dot"></div>
+          <div>
+            <p>Telegram Channel: {{ channel.name }} {% if telegram_connection_result == True %}(Connected){% else %}(Not Connected){% endif %}</p>
+            {% if telegram_connection_result == True %}
+            {% else %}
+                <small style="color: red;">{{telegram_response_message}} </small>
+            {% endif %}
+          </div>
+      </div>
+      {% if channel.education == False %}
+      <div class="box">
+          <div class="dot {% if mt5_connection_result == True %}green{% else %}red{% endif %}-dot"></div>
+          <div>
+            <p>MetaTrader 5: {{ channel.mt5_login }} - {{ channel.mt5_server_name }} {% if mt5_connection_result == True %}(Connected){% else %}(Not Connected){% endif %}</p>
+            {% if mt5_connection_result == True %}
+            {% else %}
+                <small style="color: red;">{{mt5_response_message}} </small>
+            {% endif %}
+          </div>
+      </div>
+      {% endif %}
+    </div>
+    
+  </div>
+</div>
+
+<div class="details wide_table" style="margin-top: 0px;">
+  <div class="recentOrders">
+    <div class="cardHeader">
+      <h2>Generate Trading Report</h2>
+    </div>
+    <div class="telegram_text">
+          <div class="control">
+            <form method="post">
+              {% csrf_token %}
+              <div>
+                <button type="submit" name="generate_daily_results" style="background-color: #fa1514; color: white !important;">Generate Daily Report</button>
+                <button type="submit" name="generate_weekly_results" style="background-color: #fa1514; color: white !important;">Generate Weekly Report</button>
+                <button type="submit" name="generate_monthly_results" style="background-color: #fa1514; color: white !important;">Generate Mothly Report</button>
+              </div>
+            </form>
+            <button class="button" name="publish" style="background-color: #fa1514; color: white !important;">PUBLISH</button>
+          </div>
+
+          <label>
+            <input type="checkbox" class="alertCheckbox" autocomplete="off" />
+            <div class="alert info">
+              <span class="alertText" id="message"></span>
+            </div>
+          </label>
+          
+
+      <div class="text_box">
+        {% if generated_text != "" %}
+        <p class="generated_telegram_text" style="text-align: center;" contentEditable>
+          <input type="text" class="report_text" value="{{ channel.name }} {{ button_name|upper }} REPORT"><br>
+          <hr style="margin-right: 35px; margin-left: 35px;">
+          
+          {{generated_text|safe}}
+          <br>
+          <hr style="margin-right: 35px; margin-left: 35px;">
+          <table id="mytablee">
+            <tbody>
+              <tr>
+                <td>✅Total Profit</td>
+                <td>22 PIPS({{total_pips}}%)</td>
+              </tr>
+              <tr>
+                <td>❌Total Loss</td>
+                <td>14 PIPS({{red_pips}}%)</td>
+              </tr>
+            </tbody>
+          </table><br>
+          <hr style="margin-right: 35px; margin-left: 35px;">
+          <table id="lasttablee">
+            <tbody>
+              <tr>
+                <td>✅Net Pips</td>
+                <td>8 PIPS({{net_pips}}%)</td>
+              </tr>
+            </tbody>
+          </table>
+          <hr style="margin-right: 35px; margin-left: 35px;">
+          <input type="text" class="report_text_second" value=""><br>
+        </p>
+        {% else %}
+        <p class="generated_telegram_text">Please Generate Report to See here</p>
+        {% endif %}
+        <p class="time" style="color: #ccc;">11:01 AM</p>
+      </div>
+    </div>
+    <input type="text" id="generated_text_input" value="{{ generated_text }}">
+  </div>
+</div>
+<script
+  src="https://code.jquery.com/jquery-3.7.1.js"
+  integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+  crossorigin="anonymous"></script>
+<script>
+$(document).ready(function () {
+  var ReportText = "";
+  var LastReportText = "";
+  $('#message').hide();
+
+  $('.button').click(function(){
+    var buttonName = $(this).attr("name");
+    var FirstTableData = [];
+    var tableData = [];
+    var LastTableData = [];
+    var ReportText = $(".report_text").val();
+    var LastReportText = $(".report_text_second").val();
+    $("table:first tbody tr").each(function() {
+        var rowData = {};
+        $(this).find("td").each(function(index, td) {
+            rowData["column" + (index + 1)] = $(td).text();
+        });
+        FirstTableData.push(rowData);
+    });
+
+    $("#mytablee tbody tr").each(function() {
+        var rowData = {};
+        $(this).find("td").each(function(index, td) {
+            rowData["column" + (index + 1)] = $(td).text();
+        });
+        tableData.push(rowData);
+    });
+
+    $("#lasttablee tbody tr").each(function() {
+        var rowData = {};
+        $(this).find("td").each(function(index, td) {
+            rowData["column" + (index + 1)] = $(td).text();
+        });
+        LastTableData.push(rowData);
+    });
+    var channel_id = {{channel.id}};
+    var url = "{% url 'mt5_to_telegram' 0 %}";
+    url = url.replace('0', channel_id); 
+    $.ajax(
+    {
+        type:"GET",
+        url: url,
+        data:{
+            button_name: buttonName,
+            first_table_data: JSON.stringify(FirstTableData),
+            table_data: JSON.stringify(tableData),
+            last_table_data: JSON.stringify(LastTableData),
+            report_text: ReportText,
+            last_report_text: LastReportText
+        },
+        success: function( data ) 
+        {
+          $('#message').show();
+            $( '#message' ).text(data);
+        }
+     })
+  });
+
+</script>
+{% endblock content %}

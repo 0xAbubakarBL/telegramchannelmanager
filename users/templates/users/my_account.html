@@ -1,0 +1,70 @@
+{% extends "users_includes/base.html" %}
+{% block stuff %}
+  <div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 col-12">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="row gutters">
+          <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            <h3 class="mb-2 page-headingg">Dashboard</h3>
+            <h6 class="mb-2 text-primary">Hello {{ user.username }} (not {{ user.username }}? <a href="{% url 'logout' %}">Log out</a>)</h6>
+            <h6>From your account dashboard you can view your recent orders, and edit your password and account details.</h6><br>
+          </div>
+        </div>
+        <div class="row">
+          <div class="menus col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
+            <a href="{% url 'my_account' %}">
+              <div class="box">
+                <ion-icon name="home-outline"></ion-icon>
+                <h6 style="text-align: center;">Dashboard</h6>
+              </div>
+            </a>
+          </div>
+          <div class="menus col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
+            <a href="{% url 'my_subscription' %}">
+              <div class="box">
+                <ion-icon name="calendar-number-outline"></ion-icon>
+                <h6 style="text-align: center;">Subscription</h6>
+              </div>
+            </a>
+          </div>
+          <div class="menus col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
+            <a href="{% url 'my_orders' %}">
+              <div class="box">
+                <ion-icon name="cart-outline"></ion-icon>
+                <h6 style="text-align: center;">Orders</h6>
+              </div>
+            </a>
+          </div>
+          <div class="menus col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
+            <a href="{% url 'profile' user %}">
+              <div class="box">
+                <ion-icon name="person-circle-outline"></ion-icon>
+                <h6 style="text-align: center;">Account Details</h6>
+              </div>
+            </a>
+          </div>
+          <div class="menus col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
+            <a href="{% url 'logout' %}">
+              <div class="box">
+                <ion-icon name="log-out-outline"></ion-icon>
+                <h6 style="text-align: center;">Logout</h6>
+              </div>
+            </a>
+          </div>
+          {% if user.user_role == "admin" %}
+          <div class="menus col-xl-4 col-lg-4 col-md-12 col-sm-12 col-12">
+            <a href="{% url 'logout' %}">
+              <div class="box">
+                <ion-icon name="log-out-outline"></ion-icon>
+                <h6 style="text-align: center;">Admin Dashboard</h6>
+              </div>
+            </a>
+          </div>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+    </div>
+    </div>
+{% endblock stuff %}

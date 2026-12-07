@@ -1,0 +1,86 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>Coupons</h2>
+          <!-- Search form -->
+          <form class="table_search" method="get">
+                <input type="text" id="q" name="q" placeholder="Search" value="{% if search_query != None %}Results for : {{search_query}}{% endif %}"><button type="submit"><ion-icon name="search"></ion-icon></button>
+          </form>
+          {% if user.role.coupon_add == True %}
+          <a href="{% url 'add_coupon' %}" class="btn">+ Add</a>
+          {% endif %}
+      </div>
+
+      <table>
+          <thead>
+              <tr>
+                  <td style="width: 70px;">#</td>
+                  <td>Pricing</td>
+                  <td>Code</td>
+                  <td>Percentage</td>
+                  {% if user.role.coupon_edit == True %}
+                  <td style="width: 70px;">Edit</td>
+                  {% endif %}
+                  {% if user.role.coupon_delete == True %}
+                  <td style="width: 70px;">Delete</td>
+                  {% endif %}
+              </tr>
+          </thead>
+
+          <tbody>
+            {% for coupon in coupons %}
+              <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{coupon.service}}</td>
+                  <td>{{coupon.code}}</td>
+                  <td>{{coupon.percentage}}</td>
+                  {% if user.role.coupon_edit == True %}
+                  <td><a href="{% url 'edit_coupon' coupon.id %}" class="status edit">Edit</a></td>
+                  {% endif %}
+                  {% if user.role.coupon_delete == True %}
+                  <td><a href="{% url 'delete_coupon' coupon.id %}" class="status delete">Delete</a></td>
+                  {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+      </table>
+      <div class="cardFooter">
+              <h2></h2>
+              <!-- Pagination controls -->
+              <div class="pagination">
+                <span class="step-links">
+                  <span class="current-page">Curent Page : {{ coupons.number }}</span><br>
+                    {% if coupons.has_previous %}
+                        <a href="?coupons=1">&laquo; first</a>
+                        <a href="?coupons={{ page.previous_page_number }}">previous</a>
+                    {% endif %}
+                    
+                    <!-- Display first three pages -->
+                    {% for i in coupons.paginator.page_range %}
+                        {% if i <= 3 %}
+                            <a href="?coupons={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    <a href="" style="text-decoration: none; color: black;">....</a>
+                    <!-- Display last two pages -->
+                    {% for i in coupons.paginator.page_range %}
+                        {% if i > coupons.paginator.num_pages|add:"-2" %}
+                            <a href="?coupons={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if coupons.has_next %}
+                        <a href="?coupons={{ coupons.next_page_number }}">next</a>
+                        <a href="?coupons={{ coupons.paginator.num_pages }}">last &raquo;</a>
+                    {% endif %}
+                </span>
+              </div>
+    </div>
+  </div>
+</div>
+        
+{% endblock content %}

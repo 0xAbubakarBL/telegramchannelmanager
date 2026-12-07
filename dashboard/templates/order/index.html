@@ -1,0 +1,106 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>Orders</h2>
+          <!-- Search form -->
+          <form class="table_search" method="get">
+                <input type="text" id="q" name="q" placeholder="Search" value="{% if search_query != None %}Results for : {{search_query}}{% endif %}"><button type="submit"><ion-icon name="search"></ion-icon></button>
+          </form>
+          {% if user.role.order_add == True %}
+          <a href="{% url 'add_order' %}" class="btn">+ Add</a>
+          {% endif %}
+      </div>
+
+      <table>
+          <thead>
+              <tr>
+                  <td style="width: 70px;">#</td>
+                  <td>Price Name</td>
+                  <td>User</td>
+                  <td>Price ($)</td>
+                  <td>Order Date</td>
+                  <td>Payment Method</td>
+                  <td>Payment Status</td>
+                  <td>Transfer Proof</td>
+                  <td>Action</td>
+                  {% if user.role.order_edit == True %}
+                  
+                  <td style="width: 70px;">Edit</td>
+                  {% endif %}
+                  {% if user.role.order_delete == True %}
+                  <td style="width: 70px;">Delete</td>
+                  {% endif %}
+              </tr>
+          </thead>
+
+          <tbody>
+            {% for order in orders %}
+              <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{order.channel_name}} - {{order.name}}</td>
+                  <td>{{order.user}}</td>
+                  <td>{{order.total_amt}}</td>
+                  <td>{{order.order_dt}}</td>
+                  <td>{{order.payment_method}}</td>
+                  <td>{{order.paid_status}}</td>
+                  <td class="transfer_proof_image">{% if order.transfer_proof %}<img src="{{order.transfer_proof.url}}" width="80px" alt=""><span style="font-size: 10px; font-weight: 700;">Click Image <br>To Expand</span>{% endif %}</td>
+                  <td>
+                  {% if user.role.order_edit == True %}
+                  
+                    {% if order.paid_status != "approved" %}
+                    <a href="{% url 'change_order_status' order.id 'cancelled' %}" style="font-size: 10px; font-weight: 900;" class="status delete">Cancel</a><br><br>
+                    <a href="{% url 'change_order_status' order.id 'pending' %}" style="font-size: 10px; font-weight: 900;" class="status edit">Pending</a><br><br>
+                    <a href="{% url 'change_order_status' order.id 'approved' %}" style="font-size: 10px; font-weight: 900;" class="status add">Approve</a><br>
+                    {% else %}                    
+                    {% endif %}
+
+                  </td>
+                  <td><a href="{% url 'edit_order' order.id %}" class="status edit">Edit</a></td>
+                  {% endif %}
+                  {% if user.role.order_delete == True %}
+                  <td><a href="{% url 'delete_order' order.id %}" class="status delete">Delete</a></td>
+                  {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+      </table>
+      <div class="cardFooter">
+              <h2></h2>
+              <!-- Pagination controls -->
+              <div class="pagination">
+                <span class="step-links">
+                  <span class="current-page">Curent Page : {{ orders.number }}</span><br>
+                    {% if orders.has_previous %}
+                        <a href="?orders=1">&laquo; first</a>
+                        <a href="?orders={{ page.previous_page_number }}">previous</a>
+                    {% endif %}
+                    
+                    <!-- Display first three pages -->
+                    {% for i in orders.paginator.page_range %}
+                        {% if i <= 3 %}
+                            <a href="?orders={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    <a href="" style="text-decoration: none; color: black;">....</a>
+                    <!-- Display last two pages -->
+                    {% for i in orders.paginator.page_range %}
+                        {% if i > orders.paginator.num_pages|add:"-2" %}
+                            <a href="?orders={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if orders.has_next %}
+                        <a href="?orders={{ orders.next_page_number }}">next</a>
+                        <a href="?orders={{ orders.paginator.num_pages }}">last &raquo;</a>
+                    {% endif %}
+                </span>
+              </div>
+    </div>
+  </div>
+</div>
+        
+{% endblock content %}

@@ -1,0 +1,91 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>Roles and Permissions</h2>
+          <!-- Search form -->
+          <form class="table_search" method="get">
+                <input type="text" id="q" name="q" placeholder="Search" value="{% if search_query != None %}Results for : {{search_query}}{% endif %}"><button type="submit"><ion-icon name="search"></ion-icon></button>
+          </form>
+          {% if user.role.userrole_add == True %}
+          <a href="{% url 'add_role' %}" class="btn">+ Add</a>
+          {% endif %}
+      </div>
+
+      <table>
+          <thead>
+              <tr>
+                  <td style="width: 70px;">#</td>
+                  <td>Question</td>
+                  <td>Answer</td>
+                  {% if user.role.userrole_edit == True %}
+                  <td style="width: 70px;">Edit</td>
+                  {% endif %}
+                  {% if user.role.userrole_delete == True %}
+                  <td style="width: 70px;">Delete</td>
+                  {% endif %}
+              </tr>
+          </thead>
+
+          <tbody>
+            {% for role in roles %}
+              <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{role.id}}</td>
+                  <td>{{role.dashboard_total_users}}</td>
+                  <td>{{role.dashboard_total_sales}}</td>
+                  <td>{{role.dashboard_total_pending}}</td>
+                  <td>{{role.dashboard_total_earning}}</td>
+                  <td>{{role.results_view}}</td>
+                  <td>{{role.results_add}}</td>
+                  <td>{{role.results_edit}}</td>
+                  <td>{{role.results_delete}}</td>
+                  {% if user.role.userrole_edit == True %}
+                  <td><a href="{% url 'edit_role' role.id %}" class="status edit">Edit</a></td>
+                  {% endif %}
+                  {% if user.role.userrole_delete == True %}
+                  <td><a href="{% url 'delete_role' role.id %}" class="status delete">Delete</a></td>
+                  {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+      </table>
+      <div class="cardFooter">
+              <h2></h2>
+              <!-- Pagination controls -->
+              <div class="pagination">
+                <span class="step-links">
+                  <span class="current-page">Curent Page : {{ roles.number }}</span><br>
+                    {% if roles.has_previous %}
+                        <a href="?roles=1">&laquo; first</a>
+                        <a href="?roles={{ page.previous_page_number }}">previous</a>
+                    {% endif %}
+                    
+                    <!-- Display first three pages -->
+                    {% for i in roles.paginator.page_range %}
+                        {% if i <= 3 %}
+                            <a href="?roles={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    <a href="" style="text-decoration: none; color: black;">....</a>
+                    <!-- Display last two pages -->
+                    {% for i in roles.paginator.page_range %}
+                        {% if i > roles.paginator.num_pages|add:"-2" %}
+                            <a href="?roles={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if roles.has_next %}
+                        <a href="?roles={{ roles.next_page_number }}">next</a>
+                        <a href="?roles={{ roles.paginator.num_pages }}">last &raquo;</a>
+                    {% endif %}
+                </span>
+              </div>
+    </div>
+  </div>
+</div>
+        
+{% endblock content %}

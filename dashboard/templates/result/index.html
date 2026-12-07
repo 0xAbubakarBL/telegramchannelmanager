@@ -1,0 +1,84 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>Results</h2>
+          <!-- Search form -->
+          <form class="table_search" method="get">
+                <input type="text" id="q" name="q" placeholder="Search" value="{% if search_query != None %}Results for : {{search_query}}{% endif %}"><button type="submit"><ion-icon name="search"></ion-icon></button>
+          </form>
+          {% if user.role.results_add == True %}
+          <a href="{% url 'add_result' %}" class="btn">+ Add</a>
+          {% endif %}
+      </div>
+
+      <table>
+          <thead>
+              <tr>
+                  <td style="width: 70px;">#</td>
+                  <td>Name</td>
+                  <td>Image</td>
+                  {% if user.role.results_edit == True %}
+                  <td style="width: 70px;">Edit</td>
+                  {% endif %}
+                  {% if user.role.results_delete == True %}
+                  <td style="width: 70px;">Delete</td>
+                  {% endif %}
+              </tr>
+          </thead>
+
+          <tbody>
+            {% for result in results %}
+              <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{result.name}}</td>
+                  <td><img src="{{result.image.url}}" width="100px"></td>
+                  {% if user.role.results_edit == True %}
+                  <td><a href="{% url 'edit_result' result.id %}" class="status edit">Edit</a></td>
+                  {% endif %}
+                  {% if user.role.results_delete == True %}
+                  <td><a href="{% url 'delete_result' result.id %}" class="status delete">Delete</a></td>
+                  {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+      </table>
+      <div class="cardFooter">
+              <h2></h2>
+              <!-- Pagination controls -->
+              <div class="pagination">
+                <span class="step-links">
+                  <span class="current-page">Curent Page : {{ results.number }}</span><br>
+                    {% if results.has_previous %}
+                        <a href="?results=1">&laquo; first</a>
+                        <a href="?results={{ page.previous_page_number }}">previous</a>
+                    {% endif %}
+                    
+                    <!-- Display first three pages -->
+                    {% for i in results.paginator.page_range %}
+                        {% if i <= 3 %}
+                            <a href="?results={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    <a href="" style="text-decoration: none; color: black;">....</a>
+                    <!-- Display last two pages -->
+                    {% for i in results.paginator.page_range %}
+                        {% if i > results.paginator.num_pages|add:"-2" %}
+                            <a href="?results={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if results.has_next %}
+                        <a href="?results={{ results.next_page_number }}">next</a>
+                        <a href="?results={{ results.paginator.num_pages }}">last &raquo;</a>
+                    {% endif %}
+                </span>
+              </div>
+    </div>
+  </div>
+</div>
+        
+{% endblock content %}

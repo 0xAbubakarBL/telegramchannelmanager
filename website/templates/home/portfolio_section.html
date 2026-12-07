@@ -1,0 +1,29 @@
+
+<!-- ======= Portfolio Section ======= -->
+<section id="portfolio" class="portfolio">
+<div class="container" data-aos="fade-up">
+
+    <div class="section-title">
+    <h2>Results</h2>
+    <p>At Forex.BB, transparency and accountability are our top priorities. Take a closer look at our recent trade results to see the impact of our signals on real trading outcomes. We believe in providing clear and comprehensive data to help you make informed decisions about your trading strategy.</p>
+    </div>
+
+    <div class="row portfolio-container" style="text-align: center;">
+    
+    {% for result in results %}
+    <div class="col-lg-3 col-md-6 portfolio-item filter-app">
+        <div class="portfolio-wrap">
+        <img src="{{ result.image.url }}" class="img-fluid" alt="">
+        <div class="portfolio-info">
+            <h4>{{ result.name }}</h4>
+        </div>
+        <div class="portfolio-links">
+            <a href="{{ result.image.url }}" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 1"><i class="bx bx-plus"></i></a>
+        </div>
+        </div>
+    </div>
+    {% endfor %}
+    </div>
+    <a href="{% url 'results' %}" class="read-more" style="margin: 0 auto;">View More <i class="fa fa-arrow-right"></i></a>
+</div>
+</section><!-- End Portfolio Section -->

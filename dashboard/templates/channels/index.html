@@ -1,0 +1,90 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>channel</h2>
+          <!-- Search form -->
+          <form class="table_search" method="get">
+                <input type="text" id="q" name="q" placeholder="Search" value="{% if search_query != None %}channels for : {{search_query}}{% endif %}"><button type="submit"><ion-icon name="search"></ion-icon></button>
+          </form>
+          {% if user.role.channel_add == True %}
+          <a href="{% url 'add_channel' %}" class="btn">+ Add</a>
+          {% endif %}
+      </div>
+
+      <table>
+          <thead>
+              <tr>
+                  <td style="width: 70px;">#</td>
+                  <td>Name</td>
+                  <td>Description</td>
+                  {% if user.role.channel_edit == True %}
+                  <td style="width: 70px;">Manage</td>
+                  {% endif %}
+                  {% if user.role.channel_edit == True %}
+                  <td style="width: 70px;">Edit</td>
+                  {% endif %}
+                  {% if user.role.channel_delete == True %}
+                  <td style="width: 70px;">Delete</td>
+                  {% endif %}
+              </tr>
+          </thead>
+
+          <tbody>
+            {% for channel in channels %}
+              <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{channel.name}}</td>
+                  <td>{{channel.description}}</td>
+                  {% if user.role.channel_edit == True %}
+                  <td><a href="{% url 'mt5_to_telegram' channel.id %}" class="status add">Manage</a></td>
+                  {% endif %}
+                  {% if user.role.channel_edit == True %}
+                  <td><a href="{% url 'edit_channel' channel.id %}" class="status edit">Edit</a></td>
+                  {% endif %}
+                  {% if user.role.channel_delete == True %}
+                  <td><a href="{% url 'delete_channel' channel.id %}" class="status delete">Delete</a></td>
+                  {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+      </table>
+      <div class="cardFooter">
+              <h2></h2>
+              <!-- Pagination controls -->
+              <div class="pagination">
+                <span class="step-links">
+                  <span class="current-page">Curent Page : {{ channels.number }}</span><br>
+                    {% if channels.has_previous %}
+                        <a href="?channels=1">&laquo; first</a>
+                        <a href="?channels={{ page.previous_page_number }}">previous</a>
+                    {% endif %}
+                    
+                    <!-- Display first three pages -->
+                    {% for i in channels.paginator.page_range %}
+                        {% if i <= 3 %}
+                            <a href="?channels={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    <a href="" style="text-decoration: none; color: black;">....</a>
+                    <!-- Display last two pages -->
+                    {% for i in channels.paginator.page_range %}
+                        {% if i > channels.paginator.num_pages|add:"-2" %}
+                            <a href="?channels={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if channels.has_next %}
+                        <a href="?channels={{ channels.next_page_number }}">next</a>
+                        <a href="?channels={{ channels.paginator.num_pages }}">last &raquo;</a>
+                    {% endif %}
+                </span>
+              </div>
+    </div>
+  </div>
+</div>
+        
+{% endblock content %}

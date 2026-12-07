@@ -1,0 +1,73 @@
+<div class="container" data-aos="fade-up">
+    <div class="section-title">
+        <h2>Pricing</h2>
+        <p>At Forex.BB, we believe in providing flexible and affordable pricing options to meet the diverse needs of our clients. Explore our range of pricing plans designed to offer exceptional value and maximize your trading potential.</p>
+    </div>
+    {% if channels.count < 2 %}
+        {% for channel in channels %}
+            <div class="row">
+                {% for price in channel.pricing_set.all|dictsort:"price" %}
+                    <div class="col-lg-3 col-md-6 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00" style="margin-bottom: 50px;">
+                        <div class="box">
+                        <h3>{{ price.name }}</h3>
+                        {% if price.discount > 0 %}
+                        <h4><strike style="color: gray; font-size: 20px;">${{ price.price }}</strike><sup>  $</sup>{{ price.price_percentage }}<span> / {{ price.per }}</span></h4>
+                        {% else %}
+                        <h4><sup>$</sup>{{ price.price_percentage }}<span> / {{ price.per }}</span></h4>
+                        {% endif %}
+                        <ul>
+                            <li>Acurate Signals</li>
+                            <li>Market Analysis</li>
+                            <li>Educational Resources</li>
+                            <li>Risk Management</li>
+                            <li>Personalized Support</li>
+                        </ul>
+                        <div class="btn-wrap">
+                            <a href="{% url 'checkout' price.id %}" class="btn-buy">Buy Now</a>
+                        </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <div class="row">
+            {% for channel in channels %}
+                <div class="col-lg-6 col-md-6 mt-4 mt-lg-0 d-flex align-items-stretch" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00">
+                    <div class="box">
+                    <h3>
+                        {{ channel.name }}
+                    </h3>
+                    <p>
+                        {{channel.description}}
+                    </p>
+                    <ul>
+                        {% for price in channel.pricing_set.all|dictsort:"price" %}
+                            <li style="display: flex; justify-content: space-between; text-align: left; margin: 20px 50px; background-color: aliceblue; padding: 25px 25px; padding-bottom: 10px;">
+                                <div>
+                                    {% if price.discount > 0 %}
+                                        <p>
+                                            <strike style="color: gray; font-size: 15px;">${{ price.price }}</strike>
+                                            <span style="color: #fa1514; font-size: 25px; font-weight: 700;"><sup>  $</sup>{{ price.price_percentage }}</span><span style="color: gray;"> / {{ price.per }}</span>
+                                            <br><span style="font-weight: 600;">{{channel.name}} - {{ price.name }}</span>
+                                        </p>
+                                    {% else %}
+                                    <p>
+                                        <span style="color: #fa1514; font-size: 25px; font-weight: 700;"><sup>  $</sup>{{ price.price_percentage }}</span><span style="color: gray;"> / {{ price.per }}</span>
+                                        <br><span style="font-weight: 600;">{{channel.name}} - {{ price.name }}</span>
+                                    </p>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <a href="{% url 'checkout' price.id %}" class="btn-buy">Buy Now</a>
+                                </div>
+                                
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+    </div>
+</div>

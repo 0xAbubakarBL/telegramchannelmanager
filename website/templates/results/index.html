@@ -1,0 +1,45 @@
+{% extends "includes/base.html" %}
+{% block content %}
+<main id="main">
+    <!-- ======= Breadcrumbs ======= -->
+    <section class="breadcrumbs" style="margin-top: 100.2px;">
+        <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center">
+            <h2>Results</h2>
+            <ol>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li>Results </li>
+            </ol>
+        </div>
+
+        </div>
+    </section><!-- End Breadcrumbs -->
+
+
+    <!-- ======= Portfolio Section ======= -->
+    <section id="portfolio" class="portfolio" style="margin-top: 0px;">
+        <div class="container" data-aos="fade-up">
+            <p>At Forex.BB, transparency and accountability are our top priorities. Take a closer look at our recent trade results to see the impact of our signals on real trading outcomes. We believe in providing clear and comprehensive data to help you make informed decisions about your trading strategy.</p>
+            </div>
+        
+            <div class="row portfolio-container">
+            
+            {% for result in results %}
+            <div class="col-lg-3 col-md-6 portfolio-item filter-app">
+                <div class="portfolio-wrap">
+                <img src="{{ result.image.url }}" class="img-fluid" alt="">
+                <div class="portfolio-info">
+                    <h4>{{ result.name }}</h4>
+                </div>
+                <div class="portfolio-links">
+                    <a href="{{ result.image.url }}" data-gallery="portfolioGallery" class="portfolio-lightbox" title="App 1"><i class="bx bx-plus"></i></a>
+                </div>
+                </div>
+            </div>
+            {% endfor %}
+            </div>
+        </div>
+    </section><!-- End Portfolio Section -->
+</main>
+{% endblock content %}

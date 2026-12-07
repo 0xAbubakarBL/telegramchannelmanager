@@ -1,0 +1,118 @@
+{% extends "users_includes/base.html" %}
+{% block stuff %}
+<style>
+    input[type="text"]
+    {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background-color: white;
+      color: black;
+    }
+    button[type="submit"] {
+      background-color: #18d26e;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+    
+    button[type="submit"]:hover {
+      transition: 1s;
+      background-color: black;
+    }
+    .btn-buy {
+      background-color: #18d26e;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 4px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .btn-buy:hover{
+      transition: 1s;
+      background-color: black;
+      color: white;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      color: black;
+    }
+</style>
+<div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 col-12">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                <h3 class="mb-2 page-headingg">Subscription</h3>
+                <h6>From here you can view and manage your account and re-subscribe.</h6><br>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            </div>
+                {% for subs in sub %}
+                <div class="col-lg-5 col-md-6 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00" style="background-color: #f8f8f8; margin: 20px;border-radius: 5px;">
+                  <div style="padding: 20px;">
+                    <h5><b>{{ subs.channel.name }}</b></h5>
+                    <h6><b>Channel Description:</b></h6>
+                    <p>{{ subs.channel.description | truncatechars:80 }}</p>
+                    <h6><b>Remaining Subscription:</b></h6>
+                    <h6 style="color: green;"><b>{{ subs.expiring_on | timeuntil }}</b></h6>
+                  </div>
+                  <a href="#subscribe_{{ subs.channel.id }}" class="btn btn-primary" style="width: 100%; background-color: #fa1514; border: 0px solid #fa1514;">Resubscribe</a>
+                </div>
+                {% endfor %}
+        </div>
+      <div class="row" style="margin-top: 60px;">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            <h3 class="mb-2 page-headingg">Re-Subscribe</h3>
+            <h6>From here you can re-subscribe your plan or subscribe to a new plan.</h6><br>
+        </div>
+        <div class="row pricing">
+          {% for channel in channels %}
+              <div class="col-lg-12 col-md-12 mt-4 mt-lg-0 d-flex align-items-stretch" id="subscribe_{{channel.name}}" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00" style="margin-bottom: 50px;">
+                  <div class="box">
+                  <h3>
+                      {{ channel.name }}
+                  </h3>
+                  <p>
+                      {{channel.description}}
+                  </p>
+                  <div class="row">
+                      {% for price in channel.pricing_set.all %}
+                          <div class="col-lg-6 col-md-12" >
+                              <div style="display: flex; justify-content: space-between; text-align: left; margin: 10px 0px; background-color: aliceblue; padding: 10px 15px; padding-bottom: 0px; border-radius: 5px;">
+                                  {% if price.discount > 0 %}
+                                      <p>
+                                          <strike style="color: gray; font-size: 15px;">${{ price.price }}</strike>
+                                          <span style="color: #fa1514; font-size: 25px; font-weight: 700;"><sup>  $</sup>{{ price.price_percentage }}</span><span style="color: gray;"> / {{ price.per }}</span>
+                                          <br><span style="font-weight: 700; font-size: 13px;">{{channel.name}} - {{ price.name }}</span>
+                                      </p>
+                                  {% else %}
+                                  <p>
+                                      <span style="color: #fa1514; font-size: 25px; font-weight: 700;"><sup>  $</sup>{{ price.price_percentage }}</span><span style="color: gray;"> / {{ price.per }}</span>
+                                      <br><span style="font-weight: 700; font-size: 13px;">{{channel.name}} - {{ price.name }}</span>
+                                  </p>
+                                  {% endif %}
+                                  <div>
+                                      <a href="{% url 'checkout' price.id %}" class="btn-buy">Buy Now</a>
+                                  </div>
+                              </div>
+                          </div>
+                      {% endfor %}
+                  </div>
+              </div>
+            </div>
+          {% endfor %}
+      </div>
+    </div>
+</div>
+{% endblock stuff %}

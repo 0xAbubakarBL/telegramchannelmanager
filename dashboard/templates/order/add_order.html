@@ -1,0 +1,41 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>Add order</h2>
+      </div>
+
+      <form id="myForm" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="name">Price Name</label>
+            {{ order_form.name }}
+        </div>
+        <div class="form-group">
+            <label for="name">User</label>
+            {{ order_form.user }}
+        </div>
+        <div class="form-group">
+            <label for="name">Total Amount</label>
+            {{ order_form.total_amt }}
+        </div>
+        <div class="form-group">
+            <label for="name">Payment Method</label>
+            {{ order_form.payment_method }}
+        </div>
+        <div class="form-group">
+            <label for="name">Paid Status</label>
+            {{ order_form.paid_status }}
+        </div>
+        <div class="form-group">
+            <label for="name">Rransfer Proof</label>
+            {{ order_form.transfer_proof }}
+        </div>
+        <button type="submit">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+{% endblock content %}

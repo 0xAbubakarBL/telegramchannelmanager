@@ -1,0 +1,8 @@
+<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="phone_number" value="{{ phone_number }}">
+    <label for="verification_code">Verification Code:</label>
+    <input type="text" id="verification_code" name="verification_code" required>
+    <br><br>
+    <button type="submit">Verify</button>
+</form>

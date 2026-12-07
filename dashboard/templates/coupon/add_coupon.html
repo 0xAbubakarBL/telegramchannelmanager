@@ -1,0 +1,29 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>Add coupon</h2>
+      </div>
+
+      <form id="myForm" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-group">
+            <label for="name">Pricing</label>
+            {{ coupon_form.service }}
+        </div>
+        <div class="form-group">
+            <label for="name">Code</label>
+            {{ coupon_form.code }}
+        </div>
+        <div class="form-group">
+            <label for="name">Percentage</label>
+            {{ coupon_form.percentage }}
+        </div>
+        <button type="submit">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+{% endblock content %}

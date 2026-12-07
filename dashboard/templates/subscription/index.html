@@ -1,0 +1,89 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>Subscribers</h2>
+          <!-- Search form -->
+          <form class="table_search" method="get">
+                <input type="text" id="q" name="q" placeholder="Search" value="{% if search_query != None %}Results for : {{search_query}}{% endif %}"><button type="submit"><ion-icon name="search"></ion-icon></button>
+          </form>
+          <div class="div">
+            <a href="{% url 'add_to_all' 5 "day" %}" class="btn">Add 5 Days to All Subscribers</a>
+            <a href="{% url 'order' %}" class="btn">Orders</a>
+          </div>
+          
+      </div>
+
+      <table>
+          <thead>
+              <tr>
+                  <td style="width: 70px;">#</td>
+                  <td>Username</td>
+                  <td>Email</td>
+                  <td>Telegram Username</td>
+                  <td>Time Left</td>
+                  {% if user.role.subscription_edit == True %}
+                  <td style="width: 150px;">Add Subscription</td>
+                  {% endif %}
+              </tr>
+          </thead>
+
+          <tbody>
+            {% for customer in customers %}
+              <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td><a href="{% url 'edit_customer' customer.user.id %}" style="color: blue; font-size: 20px;">{{customer.user.username}}</a></td>
+                  <td>{{customer.user.email}}</td>
+                  <td>{{customer.telegram_username}}</td>
+                  <td>{{customer.expiring_on|timeuntil}} </td>
+                  {% if user.role.subscription_edit == True %}
+                    <td style="text-align: center;">
+                      <a href="{% url 'add_subscription' 1 "month" customer.user.id customer.channel.id %}" style="font-size: 10px; font-weight: 900;" class="status add">+ 1 Month</a><br><br>
+                      <a href="{% url 'add_subscription' 1 "year" customer.user.id customer.channel.id %}" style="font-size: 10px; font-weight: 900;" class="status add">+ 1 Year</a><br><br>
+                      <a href="{% url 'add_subscription' 300 "year" customer.user.id customer.channel.id %}" style="font-size: 10px; font-weight: 900;" class="status add">+ Life Time</a><br>
+                    </td>
+                  {% endif %}
+              </tr>
+
+            {% endfor %}
+          </tbody>
+      </table>
+      <div class="cardFooter">
+              <h2></h2>
+              <!-- Pagination controls -->
+              <div class="pagination">
+                <span class="step-links">
+                  <span class="current-page">Curent Page : {{ customer.number }}</span><br>
+                    {% if customer.has_previous %}
+                        <a href="?customer=1">&laquo; first</a>
+                        <a href="?customer={{ page.previous_page_number }}">previous</a>
+                    {% endif %}
+                    
+                    <!-- Display first three pages -->
+                    {% for i in customer.paginator.page_range %}
+                        {% if i <= 3 %}
+                            <a href="?customer={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    <a href="" style="text-decoration: none; color: black;">....</a>
+                    <!-- Display last two pages -->
+                    {% for i in customer.paginator.page_range %}
+                        {% if i > customer.paginator.num_pages|add:"-2" %}
+                            <a href="?customer={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if customer.has_next %}
+                        <a href="?customer={{ customer.next_page_number }}">next</a>
+                        <a href="?customer={{ customer.paginator.num_pages }}">last &raquo;</a>
+                    {% endif %}
+                </span>
+              </div>
+    </div>
+  </div>
+</div>
+        
+{% endblock content %}

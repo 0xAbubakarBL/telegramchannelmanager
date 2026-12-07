@@ -1,0 +1,120 @@
+{% extends "dashboard_includes/base.html" %}
+{% load static %}
+{% block content %}
+  <!-- ======================= Cards ================== -->
+  <div class="cardBox">
+    {% if user.role.dashboard_total_users == True %}
+    <div class="card">
+        <div>
+            <div class="numbers">{{ users.count }}</div>
+            <div class="cardName">Total Users</div>
+        </div>
+
+        <div class="iconBx">
+            <ion-icon name="eye-outline"></ion-icon>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if user.role.dashboard_total_sales == True %}
+    <div class="card">
+        <div>
+            <div class="numbers">{{ orders.count }}</div>
+            <div class="cardName">Sales</div>
+        </div>
+
+        <div class="iconBx">
+            <ion-icon name="cart-outline"></ion-icon>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if user.role.dashboard_total_pending == True %}
+    <div class="card">
+        <div>
+            <div class="numbers">{{ total_pending.count }}</div>
+            <div class="cardName">Pending</div>
+        </div>
+
+        <div class="iconBx">
+            <ion-icon name="chatbubbles-outline"></ion-icon>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if user.role.dashboard_total_earning == True %}
+    <div class="card">
+        <div>
+            <div class="numbers">$ {{ total }}</div>
+            <div class="cardName">Total Earning</div>
+        </div>
+
+        <div class="iconBx">
+            <ion-icon name="cash-outline"></ion-icon>
+        </div>
+    </div>
+    {% endif %}
+  </div>
+  <!-- ================ Order Details List ================= -->
+  <div class="details">
+    
+    {% if user.role.order_view == True %}
+      <div class="recentOrders">
+          <div class="cardHeader">
+              <h2>Recent Orders</h2>
+              <a href="{% url 'order' %}" class="btn">View All</a>
+          </div>
+
+          <table>
+              <thead>
+                  <tr>
+                      <td>Name</td>
+                      <td>Total</td>
+                      <td>Payment Method</td>
+                      <td>Status</td>
+                  </tr>
+              </thead>
+
+              <tbody>
+                {% for order in orders %}
+                  <tr>
+                      <td>{{ order.name.name }}</td>
+                      <td>${{ order.total_amt }}</td>
+                      <td>{{ order.payment_method }}</td>
+                      {% if order.paid_status == "cancelled" %}
+                      <td><span class="status return">cancelled</span></td>
+                      {% elif order.paid_status == "pending" %} 
+                      <td><span class="status inProgress">pending</span></td>
+                      {% elif order.paid_status == "approved" %} 
+                      <td><span class="status delivered">approved</span></td>
+                      {% endif %}
+                  </tr>
+                {% endfor %}
+              </tbody>
+          </table>
+      </div>
+      {% endif %}
+      <!-- ================= New Customers ================ -->
+      {% if user.role.user_view == True %}
+      <div class="recentCustomers">
+          <div class="cardHeader">
+              <h2>Recent Customers</h2>
+          </div>
+
+          <table>
+            {% for user in users %}
+              <tr>
+                  <td width="60px">
+                      <div class="imgBx"><img src="{{ user.profile_picture.url }}" alt=""></div>
+                  </td>
+                  <td>
+                      <h4>{{ user.username }} <br> <span>{{ user.date_joined }}</span></h4>
+                  </td>
+              </tr>
+            {% endfor %}
+          </table>
+      </div>
+      {% endif %}
+  </div>
+  </div>
+{% endblock content %}

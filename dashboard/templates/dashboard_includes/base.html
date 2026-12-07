@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>FOREX.BB - Dashboard</title>
+      <meta content="" name="description">
+      <meta content="" name="keywords">
+      
+      <!-- Favicons -->
+      <link href="{% static 'assets/img/bb_white.jpg' %}" rel="icon">
+      <link href="{% static 'assets/img/bb_white.jpg' %}" rel="apple-touch-icon">
+      <!-- ======= Styles ====== -->
+      <link rel="stylesheet" href="{% static 'dashboard_assets/css/style.css' %}">
+    </head>
+    {% if dark_mode == False %}
+    <style>
+      :root {
+        --blue: #fa1514;
+        --white: #fff;
+        --gray: #f5f5f5;
+        --black1: #222;
+        --black2: #999;
+        --shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
+      }
+    </style>
+    {% else %}
+    <style>
+      :root {
+        --blue: #fa1514;
+        --white: #222;
+        --gray: #999;
+        --black1: #fff;
+        --black2: #f5f5f5;
+        --shadow: inset 0 0 0.5px 1px hsla(0, 0%,  
+              100%, 0.075),
+              /* shadow ring 👇 */
+              0 0 0 1px hsla(0, 0%, 0%, 0.05),
+              /* multiple soft shadows 👇 */
+              0 0.3px 0.4px hsla(0, 0%, 0%, 0.02),
+              0 0.9px 1.5px hsla(0, 0%, 0%, 0.045),
+              0 3.5px 6px hsla(0, 0%, 0%, 0.09);
+;
+      }
+    </style>
+    {% endif %}
+    
+    <body>
+      <div class="container">
+          {% include 'dashboard_includes/sidebar.html' %}
+          <div class="main">
+            {% include 'dashboard_includes/navbar.html' %}
+            {% include 'dashboard_includes/messaging.html' %}
+                {% block content %}
+
+                {% endblock %}
+            {% include 'dashboard_includes/footer.html' %}
+          </div>
+      </div>
+
+
+      <!-- =========== Scripts =========  -->
+      <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+      <script src="{% static 'dashboard_assets/js/transfer_proof.js' %}"></script>
+      <script src="{% static 'dashboard_assets/js/main.js' %}"></script>
+
+      <!-- ====== ionicons ======= -->
+      <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+      <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    </body>
+</html>
+    

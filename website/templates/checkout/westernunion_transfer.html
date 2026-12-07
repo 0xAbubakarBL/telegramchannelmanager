@@ -1,0 +1,227 @@
+{% load static %}
+<title>WESTERN UNION PAYMENT</title>
+<!-- Favicons -->
+<link href="{% static 'assets/img/bb_white.jpg' %}" rel="icon">
+<link href="{% static 'assets/img/bb_white.jpg' %}" rel="apple-touch-icon">
+<link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+<style>
+  .file-upload {
+  background-color: #ffffff;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.file-upload-btn {
+  width: 100%;
+  margin: 0;
+  color: #fff;
+  background: #1FB264;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  border-bottom: 4px solid #15824B;
+  transition: all .2s ease;
+  outline: none;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.file-upload-btn:hover {
+  background: #1AA059;
+  color: #ffffff;
+  transition: all .2s ease;
+  cursor: pointer;
+}
+
+.file-upload-btn:active {
+  border: 0;
+  transition: all .2s ease;
+}
+
+.file-upload-content {
+  display: none;
+  text-align: center;
+}
+
+.file-upload-input {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.image-upload-wrap {
+  margin-top: 20px;
+  border: 4px dashed #1FB264;
+  position: relative;
+}
+
+.image-dropping,
+.image-upload-wrap:hover {
+  background-color: #1FB264;
+  border: 4px dashed #ffffff;
+}
+
+.image-title-wrap {
+  padding: 0 15px 15px 15px;
+  color: #222;
+}
+
+.drag-text {
+  text-align: center;
+}
+
+.drag-text h3 {
+  font-weight: 100;
+  text-transform: uppercase;
+  color: #15824B;
+  padding: 60px 0;
+}
+
+.file-upload-image {
+  max-height: 200px;
+  max-width: 200px;
+  margin: auto;
+  padding: 20px;
+}
+
+.remove-image {
+  width: 200px;
+  margin: 0;
+  color: #fff;
+  background: #cd4535;
+  border: none;
+  padding: 10px;
+  border-radius: 4px;
+  border-bottom: 4px solid #b02818;
+  transition: all .2s ease;
+  outline: none;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.remove-image:hover {
+  background: #c13b2a;
+  color: #ffffff;
+  transition: all .2s ease;
+  cursor: pointer;
+}
+
+.remove-image:active {
+  border: 0;
+  transition: all .2s ease;
+}
+</style>
+<div class="card shadow-lg" style="margin: 7% 10%;  border: none;">
+  <div style="margin: 30px;">
+    <div class="row" style="justify-content: space-between;">
+      <div class="col-6" style="text-align: left;">
+        <img src="{% static 'assets/img/wu.png' %}" alt="" width="38%">
+      </div>
+      <div class="col-6" style="text-align: right;">
+        <h4>Western Union <br> Transfer Details</h4>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 20px; padding: 20px;">
+      <h4 style="margin-bottom: 10px; font-weight: 700;">SERVICE Details</h4>
+      <p style="font-weight: 700; font-size: 13px; color: #666565;">SERVICE NAME</p>
+      <p style="margin-top: -15px;"><span style="font-weight: 500; font-size: 15px;">{{pricing.channel.name}}</span></p>
+      <p style="font-weight: 700; font-size: 13px; color: #666565;">SERVICE DESCRIPTION</p>
+      <p style="margin-top: -15px;"><span style="font-weight: 500; font-size: 15px;">{{pricing.channel.description}}</span></p>
+      <p style="font-weight: 700; font-size: 13px; color: #666565;">SERVICE DURATION</p>
+      <p style="margin-top: -15px;"><span style="font-weight: 500; font-size: 15px;">{{pricing.name|upper}}</span></p>
+      <p style="font-weight: 700; font-size: 13px; color: #666565;">TOTAL AMOUNT</p>
+      <p style="margin-top: -15px; color: green; font-size: 25px; font-weight: 700;">${{amount}}</p>
+      <p><span style="color: red; font-weight: 700;">NOTE:</span> Please make sure to tranfers exactly ${{amount}}(with all charges being payed by you) to the western union details below. After transfer, attach a picture of transfer receipt and click submit.</p>
+    </div>
+    <div class="card" style="margin-top: 20px; padding: 20px;">
+      <h4 style="margin-bottom: 10px; font-weight: 700;">Wester Union Account Details</h4>
+      <div class="row">
+        <div class="col-sm-12 col-md-6 col-lg-6">
+          <p style="font-weight: 700; font-size: 13px; color: #666565;">NAME</p>
+          <p style="margin-top: -15px; font-size: 18px; font-weight: 700;">OFRA MATHIAS LUVANDA</p>
+        </div>
+        <div class="col-sm-12 col-md-6 col-lg-6">
+          <p style="font-weight: 700; font-size: 13px; color: #666565;">PHONE NO</p>
+          <p style="margin-top: -15px; font-size: 18px; font-weight: 700;">+255719200998</p>
+        </div>
+        <div class="col-sm-12 col-md-6 col-lg-6">
+          <p style="font-weight: 700; font-size: 13px; color: #666565;">COUNTRY</p>
+          <p style="margin-top: -15px; font-size: 18px; font-weight: 700;">TANZANIA</p>
+        </div>
+        <div class="col-sm-12 col-md-6 col-lg-6">
+          <p style="font-weight: 700; font-size: 13px; color: #666565;">CITY</p>
+          <p style="margin-top: -15px; font-size: 18px; font-weight: 700;">SINZA</p>
+        </div>
+        <div class="col-sm-12 col-md-6 col-lg-6">
+          <p style="font-weight: 700; font-size: 13px; color: #666565;">EMAIL</p>
+          <p style="margin-top: -15px; font-size: 18px; font-weight: 700;">LUVANDAOFRA@GMAIL.COM</p>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top: 20px; padding: 20px;">
+      <h4 style="font-weight: 700;">Upload Transfer Proof</h4>
+      <script class="jsbin" src="https://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js"></script>
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="file-upload">
+          <div class="image-upload-wrap">
+            <input class="file-upload-input" type='file' name="transfer_proof" required id="id_transfer_proof" onchange="readURL(this);" accept="image/*" />
+            <div class="drag-text">
+              <h3>Drag and drop a file or select add Image</h3>
+            </div>
+          </div>
+          <div class="file-upload-content">
+            <img class="file-upload-image" src="#" alt="your image" />
+            <div class="image-title-wrap">
+              <button type="button" onclick="removeUpload()" class="remove-image">Remove <span class="image-title">Uploaded Image</span></button>
+            </div>
+          </div>
+        </div>
+    </div>
+    <div class="footer-buttons" style="float: right; margin-top: 20px;">
+      <a href="{% url 'home' %}" class="btn">CANCEL</a>
+      <button type="submit" class="btn btn-primary">SUBMIT</button>
+      </form>
+    </div>
+    </div>
+</div>
+<script>
+  function readURL(input) {
+  if (input.files && input.files[0]) {
+
+    var reader = new FileReader();
+
+    reader.onload = function(e) {
+      $('.image-upload-wrap').hide();
+
+      $('.file-upload-image').attr('src', e.target.result);
+      $('.file-upload-content').show();
+
+      $('.image-title').html(input.files[0].name);
+    };
+
+    reader.readAsDataURL(input.files[0]);
+
+  } else {
+    removeUpload();
+  }
+}
+
+function removeUpload() {
+  $('.file-upload-input').replaceWith($('.file-upload-input').clone());
+  $('.file-upload-content').hide();
+  $('.image-upload-wrap').show();
+}
+$('.image-upload-wrap').bind('dragover', function () {
+    $('.image-upload-wrap').addClass('image-dropping');
+  });
+  $('.image-upload-wrap').bind('dragleave', function () {
+    $('.image-upload-wrap').removeClass('image-dropping');
+});
+</script>

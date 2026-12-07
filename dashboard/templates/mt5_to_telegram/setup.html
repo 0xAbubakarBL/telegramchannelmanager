@@ -1,0 +1,64 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>MT5 To Telegram Setup {{error_message}}</h2>
+      </div>
+      <form id="myForm" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <br>
+        <br>
+        <h2 style="color: var(--black1);">Telegram Settings</h2>
+        <div class="form-group">
+            <label for="name">Api Key</label>
+            {{ form.telegram_api }}
+        </div>
+        <div class="form-group">
+            <label for="name">Api Hash</label>
+            {{ form.telegram_api_hash }}
+        </div>
+        <div class="form-group">
+            <label for="name">Bot Token</label>
+            {{ form.telegram_bot_token }}
+        </div>
+        <div class="form-group">
+            <label for="name">Telegram Username</label>
+            {{ form.telegram_username }}
+        </div>
+        <div class="form-group">
+            <label for="name">Phone Number</label>
+            {{ form.telegram_phone_number }}
+        </div>
+        {% if not settings.telegram_verified %}
+        <!-- Display the verification code input field when not verified -->
+        <div class="form-group">
+          <label for="telegram_verification_code">Telegram Verification Code:</label>
+          <input type="text" name="telegram_verification_code" id="telegram_verification_code" class="form-control">
+        </div>
+        {% endif %} 
+        <br>
+        <br>
+        <h2 style="color: var(--black1);">MetaTrader 5 Settings</h2>
+        <div class="form-group">
+            <label for="name">MT5 Login</label>
+            <input type="text" name="" id="">
+        </div>
+
+        <div class="form-group">
+          <label for="name">MT5 Password</label>
+          <input type="text" name="" id="">
+        </div>
+
+        <div class="form-group">
+          <label for="name">MT5 Server</label>
+          <input type="text" name="" id="">
+        </div>
+
+        <button type="submit">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+{% endblock content %}

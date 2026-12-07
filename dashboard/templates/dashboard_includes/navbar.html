@@ -1,0 +1,54 @@
+{% load static %}
+<!-- ========================= Main ==================== -->
+  <div class="topbar">
+      <div class="toggle">   
+          <button class="Btn">
+            <div class="sign"><ion-icon name="menu-outline"></ion-icon></div>
+            <div class="text">Menu</div>
+        </button>
+      </div>
+
+      <div class="right_control">
+        <div class="settings">
+                {% if dark_mode == False %}
+                    <a href="{% url 'dark_mode' True %}">
+                        <button class="Btn">
+                            <div class="sign"><ion-icon name="moon-sharp" style="fill: #301934;"></ion-icon></div>
+                            <div class="text" style="font-size: 12px;">Change to Dark Mode</div>
+                        </button>
+                    </a>
+                {% else %}
+                    <a href="{% url 'dark_mode' False %}">
+                        <button class="Btn">
+                            <div class="sign"><ion-icon name="sunny-sharp" style="fill: #FDB813;"></ion-icon></div>
+                            <div class="text" style="font-size: 12px;">Change to Light Mode</div>
+                        </button>
+                    </a>
+                    {% endif %}
+        </div>
+
+        <div class="settings">
+            <a href="#">
+                <button class="Btn">
+                    <div class="sign"><ion-icon name="settings-sharp"></ion-icon></div>
+                    <div class="text">Settings</div>
+                </button>
+            </a>
+        </div>
+
+        <div class="settings">
+            <a href="#">
+                <button class="Btn">
+                
+                <div class="sign"><ion-icon name="log-out-sharp"></ion-icon></div>
+                
+                <div class="text">Logout</div>
+                </button>
+            </a>
+        </div>
+
+        <div class="user">
+            <img src="{% static 'dashboard_assets/imgs/customer01.jpg' %}" alt="">
+        </div>
+      </div>
+  </div>

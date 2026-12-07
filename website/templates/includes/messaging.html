@@ -1,0 +1,31 @@
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'success' %}
+            <div class="alert alert-success alert-dismissible fade show" style="margin-top: 100px; margin-bottom: 0px;" role="alert">
+                {{ message|safe|escape }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% elif message.tags == 'error' %} 
+            <div class="alert alert-danger alert-dismissible fade show" style="margin-top: 100px; margin-bottom: 0px;" role="alert">
+                {{ message|safe|escape }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% elif message.tags == 'info' %}
+        <div class="alert alert-info alert-dismissible fade show" style="margin-top: 100px; margin-bottom: 0px;" role="alert">
+            {{ message|safe|escape }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% elif message.tags == 'warning' %}    
+            <div class="alert alert-warning alert-dismissible fade show" style="margin-top: 100px; margin-bottom: 0px;" role="alert">
+                {{ message|safe|escape }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endif %}
+    {% endfor %}
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script>
+        $(".alert").fadeTo(2000, 500).slideUp(500, function(){
+            $(".alert").slideUp(500);
+        });
+    </script>
+{% endif %}

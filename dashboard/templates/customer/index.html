@@ -1,0 +1,101 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<!-- ================ Order Details List ================= -->
+<div class="details wide_table">
+  <div class="recentOrders">
+      <div class="cardHeader">
+          <h2>Users</h2>
+          <!-- Search form -->
+          <form class="table_search" method="get">
+                <input type="text" id="q" name="q" placeholder="Search" value="{% if search_query != None %}Results for : {{search_query}}{% endif %}"><button type="submit"><ion-icon name="search"></ion-icon></button>
+          </form>
+          <div>
+            <a href="{% url 'role' %}" class="btn">Roles and Permissions</a>
+            {% if user.role.user_add == True %}
+            <!-- <a href="{% url 'add_customer' %}" class="btn">+ Bulk Add Users</a> -->
+            <a href="{% url 'add_customer' %}" class="btn">+ Add User</a>
+            {% endif %}
+          </div>
+      </div>
+      <!-- <div class="excel_upload">
+
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          <label for="file">Bulk Upload Users: </label>
+          <input type="file" name="file" accept=".xlsx, .xls">
+          <button type="submit">Upload</button>
+        </form>
+      </div> -->
+
+      <table>
+          <thead>
+              <tr>
+                  <td style="width: 70px;">#</td>
+                  <td>Username</td>
+                  <td>First Name</td>
+                  <td>Last Name</td>
+                  <td>Email</td>
+                  {% if user.role.user_edit == True %}
+                  <td style="width: 70px;">Edit</td>
+                  {% endif %}
+                  {% if user.role.user_delete == True %}
+                  <td style="width: 70px;">Delete</td>
+                  {% endif %}
+              </tr>
+          </thead>
+
+          <tbody>
+            {% for customer in customers %}
+              <tr>
+                  <td>{{forloop.counter}}</td>
+                  <td>{{customer.username}}</td>
+                  <td>{{customer.first_name}}</td>
+                  <td>{{customer.last_name}}</td>
+                  <td>{{customer.email}}</td>
+                  {% if user.role.user_edit == True %}
+                  <td><a href="{% url 'edit_customer' customer.id %}" class="status edit">Edit</a></td>
+                  {% endif %}
+                  {% if user.role.user_delete == True %}
+                  <td><a href="{% url 'delete_customer' customer.id %}" class="status delete">Delete</a></td>
+                  {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+      </table>
+      <div class="cardFooter">
+              <h2></h2>
+              <!-- Pagination controls -->
+              <div class="pagination">
+                <span class="step-links">
+                  <span class="current-page">Curent Page : {{ customers.number }}</span><br>
+                    {% if customers.has_previous %}
+                        <a href="?customers=1">&laquo; first</a>
+                        <a href="?customers={{ page.previous_page_number }}">previous</a>
+                    {% endif %}
+                    
+                    <!-- Display first three pages -->
+                    {% for i in customers.paginator.page_range %}
+                        {% if i <= 3 %}
+                            <a href="?customers={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+                    <a href="" style="text-decoration: none; color: black;">....</a>
+                    <!-- Display last two pages -->
+                    {% for i in customers.paginator.page_range %}
+                        {% if i > customers.paginator.num_pages|add:"-2" %}
+                            <a href="?customers={{ i }}">{{ i }}</a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if customers.has_next %}
+                        <a href="?customers={{ customers.next_page_number }}">next</a>
+                        <a href="?customers={{ customers.paginator.num_pages }}">last &raquo;</a>
+                    {% endif %}
+                </span>
+              </div>
+    </div>
+  </div>
+</div>
+        
+{% endblock content %}
